@@ -1,16 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SHV1 Pioneer Pirate</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #a8d8ea 0%, #d4e9f7 100%); min-height: 100vh; padding: 20px; }
         .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; }
         .header { background: linear-gradient(135deg, #5dade2 0%, #3498db 100%); color: white; padding: 40px 30px; text-align: center; }
         .header h1 { font-size: 2.5em; margin: 0; }
+        .header .version { font-size: 0.9em; opacity: 0.8; margin-top: 5px; }
         .content { padding: 30px; }
         .input-section { background: #e8f4f8; padding: 25px; border-radius: 10px; margin-bottom: 30px; border: 2px solid #5dade2; }
         .form-group { margin-bottom: 20px; }
@@ -55,7 +57,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🦜 SHV1 Pioneer Pirate</h1>
+            <h1>&#x1F99C; SHV1 Pioneer Pirate</h1>
+            <div class="version">V3 &mdash; HON2018 Black Card Configuration</div>
         </div>
         
         <div class="content">
@@ -66,56 +69,54 @@
                     <input type="text" id="assetNumber" placeholder="Enter asset number (e.g., 12688, 91601, 25140)">
                 </div>
                 <div class="form-group">
-                    <label for="photoUpload">📷 Take/Upload Photo of Current Card (Optional):</label>
+                    <label for="photoUpload">&#x1F4F7; Take/Upload Photo of Current Card (Optional):</label>
                     <input type="file" id="photoUpload" accept="image/*" capture="environment">
                     <img id="photoPreview" class="camera-preview" style="display:none;">
                 </div>
-                <button class="btn" id="generateBtn">⚓ Generate Configuration</button>
-                <button class="btn btn-secondary" id="addAssetBtn">➕ Add New Asset</button>
+                <button class="btn" id="generateBtn">&#x2693; Generate Configuration</button>
+                <button class="btn btn-secondary" id="addAssetBtn">&#x2795; Add New Asset</button>
             </div>
             
             <div id="results" class="results">
                 <div id="alertBox"></div>
                 <div class="card">
-                    <h3>📋 Asset Configuration Summary</h3>
+                    <h3>&#x1F4CB; Asset Configuration Summary</h3>
                     <table class="specs-table">
                         <tr><td>Asset Number:</td><td id="displayAsset">-</td></tr>
                         <tr><td>Control Point:</td><td id="displayCP">-</td></tr>
-                        <tr><td>Card Type:</td><td>WWL CS1001</td></tr>
+                        <tr><td>Card Type:</td><td>HON2018 (Black Card)</td></tr>
+                        <tr><td>Roller Type:</td><td>STSS (Standard Torque Standard Speed)</td></tr>
                         <tr><td>Speed Setting:</td><td id="displaySpeed">-</td></tr>
                         <tr><td>No Load Speed:</td><td id="displayNoLoad">-</td></tr>
-                        <tr><td>Sensor Timer:</td><td>4.0 S</td></tr>
-                        <tr><td>Jam Timer:</td><td>4.0 S</td></tr>
-                        <tr><td>Run Hold Timer:</td><td>6.0 S</td></tr>
-                        <tr><td>Voltage Range:</td><td id="displayVoltage">-</td></tr>
+                        <tr><td>Timer (Run Hold / Jam):</td><td id="displayTimers">-</td></tr>
+                        <tr><td>Accel / Decel:</td><td id="displayAccel">-</td></tr>
                     </table>
                 </div>
                 <div id="dipSwitchCard" class="card">
-                    <h3>🔌 DIP Switch Configuration</h3>
+                    <h3>&#x1F50C; DIP Switch Configuration</h3>
                     <div id="dipSwitchConfig" class="dip-switch-container"></div>
                 </div>
                 <div class="card">
-                    <h3>🚨 LED Blink Code Troubleshooting</h3>
+                    <h3>&#x1F6A8; HON2018 LED Blink Code Troubleshooting</h3>
                     <div class="troubleshooting">
-                        <h4>Error Codes by Number of Blinks:</h4>
-                        <div class="blink-code"><strong>1 Blink - Over Current</strong>• Check for mechanical binding or obstruction<br>• Verify motor is not overloaded<br>• Inspect for damaged bearings or seized rollers<br>• Check motor connections for shorts</div>
-                        <div class="blink-code"><strong>2 Blinks - Over Voltage</strong>• Verify input voltage is within range<br>• Check power supply output<br>• Inspect for voltage spikes or surges<br>• Test with multimeter at card input terminals</div>
-                        <div class="blink-code"><strong>3 Blinks - Under Voltage</strong>• Check power supply connections<br>• Verify voltage at card input terminals<br>• Inspect for loose or corroded connections<br>• Check circuit breakers and fuses</div>
-                        <div class="blink-code"><strong>4 Blinks - Over Temperature</strong>• Check for adequate ventilation around card<br>• Clean dust and debris from card and enclosure<br>• Verify ambient temperature is within spec<br>• Allow card to cool before restart</div>
-                        <div class="blink-code"><strong>5 Blinks - Motor Stall / Jam</strong>• Clear any physical obstructions on conveyor<br>• Check for seized rollers or bearings<br>• Verify motor shaft rotates freely<br>• Inspect belt tension and alignment</div>
-                        <div class="blink-code"><strong>6 Blinks - Photo Eye Fault</strong>• Clean photo eye lenses<br>• Check photo eye alignment<br>• Verify photo eye power and connections<br>• Test photo eye operation independently</div>
-                        <div class="blink-code"><strong>7 Blinks - Communication Error</strong>• Check network cable connections<br>• Verify master/slave settings<br>• Inspect for damaged communication cables<br>• Check termination resistors</div>
-                        <div class="blink-code"><strong>8 Blinks - Internal Card Fault</strong>• Power cycle the card (off 30 seconds, then on)<br>• Check for physical damage to card<br>• Verify all DIP switches are properly seated<br>• If persists, card may need replacement</div>
+                        <h4>Error Codes by Number of Blinks (LED ON 0.5s, OFF 0.5s):</h4>
+                        <div class="blink-code"><strong>0 Blinks - Normal Operation</strong>&#x2022; No faults detected<br>&#x2022; Card is operating normally</div>
+                        <div class="blink-code"><strong>1 Blink - Photo-Eye Error</strong>&#x2022; Clean the reflector<br>&#x2022; Check photo-eye alignment<br>&#x2022; Verify photo-eye power and connections<br>&#x2022; Check PE polarity setting (SW2-3 PNP/NPN)</div>
+                        <div class="blink-code"><strong>2 Blinks - Jam Time Error</strong>&#x2022; Clear the zone if jammed<br>&#x2022; Check if PE polarity is correct (NPN vs PNP)<br>&#x2022; Check for seized rollers or bearings<br>&#x2022; Verify motor shaft rotates freely</div>
+                        <div class="blink-code"><strong>3 Blinks - Control Card Thermal Fault</strong>&#x2022; Check for adequate ventilation<br>&#x2022; Check if roller is jammed or overloaded<br>&#x2022; Check product weight / loading<br>&#x2022; Ambient temp must be &lt; 104&deg;F<br>&#x2022; Card shuts off at 167&deg;F, resets at 158&deg;F</div>
+                        <div class="blink-code"><strong>4 Blinks - Roller Thermal Fault</strong>&#x2022; Drive roller stops at 212&deg;F<br>&#x2022; Let roller cool &mdash; restarts at 194&deg;F<br>&#x2022; Check if roller connector is plugged in<br>&#x2022; Inspect for damaged bearings</div>
+                        <div class="blink-code"><strong>5 Blinks - Roller Lock / Over-current Fault</strong>&#x2022; Check if zone is clear<br>&#x2022; Check for tape, debris, or heavy load<br>&#x2022; Roller will attempt restart after 10 second delay<br>&#x2022; If persists, check motor connections</div>
+                        <div class="blink-code"><strong>6 Blinks - Power Low-Voltage Error</strong>&#x2022; Check if voltage is below 21.5 VDC<br>&#x2022; Check power supply output (should be 26.5 VDC)<br>&#x2022; Inspect for loose or corroded connections<br>&#x2022; Check circuit breakers and fuses</div>
                     </div>
                 </div>
                 <div class="card">
-                    <h3>⚙️ General Troubleshooting Steps</h3>
+                    <h3>&#x2699;&#xFE0F; General Troubleshooting Steps</h3>
                     <div class="alert alert-warning">
                         <strong>Before Making Changes:</strong><br>1. Document current DIP switch positions<br>2. Take photo of existing card configuration<br>3. Note any error codes or LED blink patterns<br>4. Power down equipment before adjusting switches<br><br>
-                        <strong>After Configuration:</strong><br>• Verify motor voltage matches card settings<br>• Check all cable connections are secure<br>• Test photo-eye sensors are clean and aligned<br>• Verify motor rotation direction
+                        <strong>After Configuration:</strong><br>&#x2022; Verify rotation direction matches conveyor flow<br>&#x2022; Check all cable connections are secure (CN1-CN6)<br>&#x2022; Test photo-eye sensors are clean and aligned<br>&#x2022; Verify motor rotation direction (Left Hand = CW, Right Hand = CCW)
                     </div>
                 </div>
-                <button class="btn" id="printBtn">🖨️ Print Configuration</button>
+                <button class="btn" id="printBtn">&#x1F5A8;&#xFE0F; Print Configuration</button>
             </div>
         </div>
     </div>
@@ -123,21 +124,21 @@
     <div id="addAssetModal" class="modal">
         <div class="modal-content">
             <span class="close" id="closeModal">&times;</span>
-            <h2 style="color: #3498db; margin-bottom: 20px;">➕ Add New Asset</h2>
+            <h2 style="color: #3498db; margin-bottom: 20px;">&#x2795; Add New Asset</h2>
             <div class="form-group">
                 <label for="newAssetNumber">Asset Number:</label>
                 <input type="text" id="newAssetNumber" placeholder="e.g., 12999">
             </div>
             <div class="form-group">
                 <label for="newAssetSpeed">Speed (FPM):</label>
-                <input type="text" id="newAssetSpeed" placeholder="e.g., 180">
+                <input type="text" id="newAssetSpeed" placeholder="e.g., 180 (valid: 60, 90, 120, 150, 180)">
             </div>
             <div class="form-group">
                 <label for="newAssetCP">Control Point:</label>
                 <input type="text" id="newAssetCP" placeholder="e.g., CP12">
             </div>
-            <button class="btn btn-success" id="saveAssetBtn">💾 Save Asset</button>
-            <button class="btn btn-secondary" id="downloadBtn">📥 Download All Assets (JSON)</button>
+            <button class="btn btn-success" id="saveAssetBtn">&#x1F4BE; Save Asset</button>
+            <button class="btn btn-secondary" id="downloadBtn">&#x1F4E5; Download All Assets (JSON)</button>
         </div>
     </div>
     
@@ -163,82 +164,212 @@ const assetDatabase = {
     "99005":150,"99010":150,"99015":150,"99020":150,"99025":150,"99030":150,"99035":150,"99040":150,"99045":150,"99050":150,"99055":150,"99060":150,"99065":150,"99070":150,"99075":150,"99080":150,"99085":150,"99090":150,"99095":150,"99100":150,"99105":150,"99110":150,"99115":150,"99120":150,"99125":150,"99130":150,"99135":150,"99140":150,"99145":150,"99150":150,"99155":150,"99160":150,"99165":150,"99170":150,"99175":150,"99180":150,"99185":150,"99190":150,"99195":150,"99200":150,"99205":150,"99210":150,"99215":150,"99220":150,"99225":150,"99230":150,"99235":150,"99240":150,"99245":150,"99250":150,"99255":150,"99260":150,"99265":150,"99270":150,"99275":150,"99945":180
 };
 
+// HON2018 (Black Card) Configuration Database
+// Source: HON2018 Control Card User Manual v101 (Pub. 29349821, July 8, 2024)
+// All settings are for STSS (Standard Torque Standard Speed) rollers
 const configDatabase = {
-    120: {
-        noLoadSpeed: "131.2 fpm",
-        vinMin: "6.05 V",
-        vinMax: "6.45 V",
+    60: {
+        noLoadSpeed: "66 fpm",
+        timerRunHold: "1 S",
+        timerJam: "3 S",
+        accel: "4 ft/s/s",
+        decel: "6 ft/s/s",
         switches: {
             SW1: [
-                {pos: 1, state: "INT", label: "SPEED INT-EXT"},
-                {pos: 2, state: "OFF", label: "TIMER 1 OFF-ON"},
-                {pos: 3, state: "OFF", label: "TIMER 2 OFF-ON"},
-                {pos: 4, state: "00", label: "ZPA/IFLOW"},
-                {pos: 5, state: "MASTER", label: "MASTER/SLAVE"},
-                {pos: 6, state: "SING", label: "SING-SLUG"}
+                {pos: 1, state: "OFF", label: "SPEED INT-EXT"},
+                {pos: 2, state: "OFF", label: "TIMER 1"},
+                {pos: 3, state: "OFF", label: "TIMER 2"},
+                {pos: 4, state: "OFF", label: "MODE 1"},
+                {pos: 5, state: "OFF", label: "MODE 2"},
+                {pos: 6, state: "OFF", label: "RELEASE SING-SLUG"}
             ],
             SW2: [
-                {pos: 1, state: "INT", label: "MODE INT-EOZ"},
-                {pos: 2, state: "PNP", label: "IN PNP"},
-                {pos: 3, state: "PNP", label: "EYE PNP"},
-                {pos: 4, state: "HEALTH", label: "EYE HEALTH-ALARM"},
-                {pos: 5, state: "LO", label: "EYE LO-DO"},
-                {pos: 6, state: "RUN", label: "IN STOP-RUN"}
+                {pos: 1, state: "OFF", label: "LOCATION INT-EOZ"},
+                {pos: 2, state: "ON", label: "INPUT PNP-NPN"},
+                {pos: 3, state: "ON", label: "EYE PNP-NPN"},
+                {pos: 4, state: "ON", label: "EYE HEALTH-ALARM"},
+                {pos: 5, state: "ON", label: "EYE LO-DO"},
+                {pos: 6, state: "ON", label: "MOTION RUN-STOP"}
             ],
             SW3: [
-                {pos: 1, state: "PNP", label: "DIR PNP"},
-                {pos: 2, state: "CW", label: "ROTATION CW-CCW"},
-                {pos: 3, state: "PNP", label: "OUT ERR PNP"},
-                {pos: 4, state: "ON", label: "ACC DEC 1"},
-                {pos: 5, state: "OFF", label: "ACC DEC 2"},
+                {pos: 1, state: "ON", label: "DIR/AUX PNP-NPN"},
+                {pos: 2, state: "OFF", label: "ROTATION CW-CCW"},
+                {pos: 3, state: "ON", label: "AUX OUT PNP-NPN"},
+                {pos: 4, state: "OFF", label: "ACC/DEC 1"},
+                {pos: 5, state: "OFF", label: "ACC/DEC 2"},
+                {pos: 6, state: "OFF", label: "HALF SPEED"}
+            ],
+            SW4: [
+                {pos: 1, state: "OFF", label: "SPEED 1"},
+                {pos: 2, state: "OFF", label: "SPEED 2"},
+                {pos: 3, state: "OFF", label: "SPEED 3"},
+                {pos: 4, state: "ON", label: "SPEED 4"},
+                {pos: 5, state: "OFF", label: "LOOK AHEAD 1Z-2Z"},
+                {pos: 6, state: "ON", label: "SYNC PNP-NPN"}
+            ]
+        }
+    },
+    90: {
+        noLoadSpeed: "90 fpm",
+        timerRunHold: "1 S",
+        timerJam: "3 S",
+        accel: "4 ft/s/s",
+        decel: "6 ft/s/s",
+        switches: {
+            SW1: [
+                {pos: 1, state: "OFF", label: "SPEED INT-EXT"},
+                {pos: 2, state: "OFF", label: "TIMER 1"},
+                {pos: 3, state: "OFF", label: "TIMER 2"},
+                {pos: 4, state: "OFF", label: "MODE 1"},
+                {pos: 5, state: "OFF", label: "MODE 2"},
+                {pos: 6, state: "OFF", label: "RELEASE SING-SLUG"}
+            ],
+            SW2: [
+                {pos: 1, state: "OFF", label: "LOCATION INT-EOZ"},
+                {pos: 2, state: "ON", label: "INPUT PNP-NPN"},
+                {pos: 3, state: "ON", label: "EYE PNP-NPN"},
+                {pos: 4, state: "ON", label: "EYE HEALTH-ALARM"},
+                {pos: 5, state: "ON", label: "EYE LO-DO"},
+                {pos: 6, state: "ON", label: "MOTION RUN-STOP"}
+            ],
+            SW3: [
+                {pos: 1, state: "ON", label: "DIR/AUX PNP-NPN"},
+                {pos: 2, state: "OFF", label: "ROTATION CW-CCW"},
+                {pos: 3, state: "ON", label: "AUX OUT PNP-NPN"},
+                {pos: 4, state: "OFF", label: "ACC/DEC 1"},
+                {pos: 5, state: "OFF", label: "ACC/DEC 2"},
                 {pos: 6, state: "OFF", label: "HALF SPEED"}
             ],
             SW4: [
                 {pos: 1, state: "OFF", label: "SPEED 1"},
                 {pos: 2, state: "ON", label: "SPEED 2"},
-                {pos: 3, state: "ON", label: "SPEED 3"},
+                {pos: 3, state: "OFF", label: "SPEED 3"},
                 {pos: 4, state: "OFF", label: "SPEED 4"},
-                {pos: 5, state: "2ZONE", label: "LOOK AHEAD"},
-                {pos: 6, state: "PNP", label: "SYNC PNP"}
+                {pos: 5, state: "OFF", label: "LOOK AHEAD 1Z-2Z"},
+                {pos: 6, state: "ON", label: "SYNC PNP-NPN"}
             ]
         }
     },
-    180: {
-        noLoadSpeed: "199.8 fpm",
-        vinMin: "9.55 V",
-        vinMax: "9.95 V",
+    120: {
+        noLoadSpeed: "131 fpm",
+        timerRunHold: "6 S",
+        timerJam: "4 S",
+        accel: "10 ft/s/s",
+        decel: "15 ft/s/s",
         switches: {
             SW1: [
-                {pos: 1, state: "INT", label: "SPEED INT-EXT"},
-                {pos: 2, state: "OFF", label: "TIMER 1 OFF-ON"},
-                {pos: 3, state: "OFF", label: "TIMER 2 OFF-ON"},
-                {pos: 4, state: "00", label: "ZPA/IFLOW"},
-                {pos: 5, state: "MASTER", label: "MASTER/SLAVE"},
-                {pos: 6, state: "SING", label: "SING-SLUG"}
+                {pos: 1, state: "OFF", label: "SPEED INT-EXT"},
+                {pos: 2, state: "ON", label: "TIMER 1"},
+                {pos: 3, state: "OFF", label: "TIMER 2"},
+                {pos: 4, state: "OFF", label: "MODE 1"},
+                {pos: 5, state: "OFF", label: "MODE 2"},
+                {pos: 6, state: "OFF", label: "RELEASE SING-SLUG"}
             ],
             SW2: [
-                {pos: 1, state: "INT", label: "MODE INT-EOZ"},
-                {pos: 2, state: "PNP", label: "IN PNP"},
-                {pos: 3, state: "PNP", label: "EYE PNP"},
-                {pos: 4, state: "HEALTH", label: "EYE HEALTH-ALARM"},
-                {pos: 5, state: "LO", label: "EYE LO-DO"},
-                {pos: 6, state: "RUN", label: "IN STOP-RUN"}
+                {pos: 1, state: "OFF", label: "LOCATION INT-EOZ"},
+                {pos: 2, state: "ON", label: "INPUT PNP-NPN"},
+                {pos: 3, state: "ON", label: "EYE PNP-NPN"},
+                {pos: 4, state: "ON", label: "EYE HEALTH-ALARM"},
+                {pos: 5, state: "ON", label: "EYE LO-DO"},
+                {pos: 6, state: "ON", label: "MOTION RUN-STOP"}
             ],
             SW3: [
-                {pos: 1, state: "PNP", label: "DIR PNP"},
-                {pos: 2, state: "CW", label: "ROTATION CW-CCW"},
-                {pos: 3, state: "PNP", label: "OUT ERR PNP"},
-                {pos: 4, state: "ON", label: "ACC DEC 1"},
-                {pos: 5, state: "ON", label: "ACC DEC 2"},
+                {pos: 1, state: "ON", label: "DIR/AUX PNP-NPN"},
+                {pos: 2, state: "OFF", label: "ROTATION CW-CCW"},
+                {pos: 3, state: "ON", label: "AUX OUT PNP-NPN"},
+                {pos: 4, state: "ON", label: "ACC/DEC 1"},
+                {pos: 5, state: "OFF", label: "ACC/DEC 2"},
+                {pos: 6, state: "OFF", label: "HALF SPEED"}
+            ],
+            SW4: [
+                {pos: 1, state: "ON", label: "SPEED 1"},
+                {pos: 2, state: "OFF", label: "SPEED 2"},
+                {pos: 3, state: "OFF", label: "SPEED 3"},
+                {pos: 4, state: "ON", label: "SPEED 4"},
+                {pos: 5, state: "OFF", label: "LOOK AHEAD 1Z-2Z"},
+                {pos: 6, state: "ON", label: "SYNC PNP-NPN"}
+            ]
+        }
+    },
+    150: {
+        noLoadSpeed: "148 fpm",
+        timerRunHold: "6 S",
+        timerJam: "4 S",
+        accel: "10 ft/s/s",
+        decel: "15 ft/s/s",
+        switches: {
+            SW1: [
+                {pos: 1, state: "OFF", label: "SPEED INT-EXT"},
+                {pos: 2, state: "ON", label: "TIMER 1"},
+                {pos: 3, state: "OFF", label: "TIMER 2"},
+                {pos: 4, state: "OFF", label: "MODE 1"},
+                {pos: 5, state: "OFF", label: "MODE 2"},
+                {pos: 6, state: "OFF", label: "RELEASE SING-SLUG"}
+            ],
+            SW2: [
+                {pos: 1, state: "OFF", label: "LOCATION INT-EOZ"},
+                {pos: 2, state: "ON", label: "INPUT PNP-NPN"},
+                {pos: 3, state: "ON", label: "EYE PNP-NPN"},
+                {pos: 4, state: "ON", label: "EYE HEALTH-ALARM"},
+                {pos: 5, state: "ON", label: "EYE LO-DO"},
+                {pos: 6, state: "ON", label: "MOTION RUN-STOP"}
+            ],
+            SW3: [
+                {pos: 1, state: "ON", label: "DIR/AUX PNP-NPN"},
+                {pos: 2, state: "OFF", label: "ROTATION CW-CCW"},
+                {pos: 3, state: "ON", label: "AUX OUT PNP-NPN"},
+                {pos: 4, state: "ON", label: "ACC/DEC 1"},
+                {pos: 5, state: "OFF", label: "ACC/DEC 2"},
                 {pos: 6, state: "OFF", label: "HALF SPEED"}
             ],
             SW4: [
                 {pos: 1, state: "ON", label: "SPEED 1"},
                 {pos: 2, state: "OFF", label: "SPEED 2"},
                 {pos: 3, state: "ON", label: "SPEED 3"},
-                {pos: 4, state: "ON", label: "SPEED 4"},
-                {pos: 5, state: "2ZONE", label: "LOOK AHEAD"},
-                {pos: 6, state: "PNP", label: "SYNC PNP"}
+                {pos: 4, state: "OFF", label: "SPEED 4"},
+                {pos: 5, state: "OFF", label: "LOOK AHEAD 1Z-2Z"},
+                {pos: 6, state: "ON", label: "SYNC PNP-NPN"}
+            ]
+        }
+    },
+    180: {
+        noLoadSpeed: "180 fpm",
+        timerRunHold: "6 S",
+        timerJam: "4 S",
+        accel: "24 ft/s/s",
+        decel: "20 ft/s/s",
+        switches: {
+            SW1: [
+                {pos: 1, state: "OFF", label: "SPEED INT-EXT"},
+                {pos: 2, state: "ON", label: "TIMER 1"},
+                {pos: 3, state: "OFF", label: "TIMER 2"},
+                {pos: 4, state: "OFF", label: "MODE 1"},
+                {pos: 5, state: "OFF", label: "MODE 2"},
+                {pos: 6, state: "OFF", label: "RELEASE SING-SLUG"}
+            ],
+            SW2: [
+                {pos: 1, state: "OFF", label: "LOCATION INT-EOZ"},
+                {pos: 2, state: "ON", label: "INPUT PNP-NPN"},
+                {pos: 3, state: "ON", label: "EYE PNP-NPN"},
+                {pos: 4, state: "ON", label: "EYE HEALTH-ALARM"},
+                {pos: 5, state: "ON", label: "EYE LO-DO"},
+                {pos: 6, state: "ON", label: "MOTION RUN-STOP"}
+            ],
+            SW3: [
+                {pos: 1, state: "ON", label: "DIR/AUX PNP-NPN"},
+                {pos: 2, state: "OFF", label: "ROTATION CW-CCW"},
+                {pos: 3, state: "ON", label: "AUX OUT PNP-NPN"},
+                {pos: 4, state: "ON", label: "ACC/DEC 1"},
+                {pos: 5, state: "ON", label: "ACC/DEC 2"},
+                {pos: 6, state: "OFF", label: "HALF SPEED"}
+            ],
+            SW4: [
+                {pos: 1, state: "ON", label: "SPEED 1"},
+                {pos: 2, state: "ON", label: "SPEED 2"},
+                {pos: 3, state: "ON", label: "SPEED 3"},
+                {pos: 4, state: "OFF", label: "SPEED 4"},
+                {pos: 5, state: "OFF", label: "LOOK AHEAD 1Z-2Z"},
+                {pos: 6, state: "ON", label: "SYNC PNP-NPN"}
             ]
         }
     }
@@ -255,6 +386,7 @@ function getControlPoint(assetNum) {
     };
     return cpMap[prefix] || 'Unknown';
 }
+
 document.getElementById('generateBtn').addEventListener('click', function() {
     const assetNumber = document.getElementById('assetNumber').value.trim();
     if (!assetNumber) {
@@ -272,10 +404,10 @@ document.getElementById('generateBtn').addEventListener('click', function() {
     const alertBox = document.getElementById('alertBox');
 
     if (!config) {
-        alertBox.innerHTML = '<div class="alert alert-error"><strong>⚠️ Configuration Not Available</strong><br>DIP switch configuration for ' + speed + ' FPM is not yet available. Currently supported speeds: 120 FPM and 180 FPM.<br><br>Please contact your supervisor to obtain the correct DIP switch settings for this speed.</div>';
+        alertBox.innerHTML = '<div class="alert alert-error"><strong>&#x26A0;&#xFE0F; Configuration for ' + speed + ' FPM not found. Contact Controls.</strong><br>Supported speeds: 60, 90, 120, 150, 180 FPM.</div>';
         document.getElementById('dipSwitchCard').style.display = 'none';
     } else {
-        alertBox.innerHTML = '<div class="alert alert-success"><strong>✓ Configuration Generated Successfully</strong><br>Review the DIP switch settings below and compare with your current card.</div>';
+        alertBox.innerHTML = '<div class="alert alert-success"><strong>&#x2713; Configuration Generated Successfully</strong><br>HON2018 (Black Card) settings for ' + speed + ' FPM. Review the DIP switch settings below and compare with your current card.</div>';
         document.getElementById('dipSwitchCard').style.display = 'block';
 
         const dipContainer = document.getElementById('dipSwitchConfig');
@@ -287,7 +419,7 @@ document.getElementById('generateBtn').addEventListener('click', function() {
             bankDiv.innerHTML = '<h4>' + switchBank + '</h4>';
 
             config.switches[switchBank].forEach(sw => {
-                const isOn = sw.state !== 'OFF' && sw.state !== '00';
+                const isOn = sw.state === 'ON';
                 const rowDiv = document.createElement('div');
                 rowDiv.className = 'switch-row';
                 rowDiv.innerHTML = '<span class="switch-position">' + sw.pos + '. ' + sw.label + '</span><span class="switch-state ' + (isOn ? 'switch-on' : 'switch-off') + '">' + sw.state + '</span>';
@@ -301,14 +433,15 @@ document.getElementById('generateBtn').addEventListener('click', function() {
     document.getElementById('displayCP').textContent = getControlPoint(assetNumber);
     document.getElementById('displaySpeed').textContent = speed + ' FPM';
     document.getElementById('displayNoLoad').textContent = config ? config.noLoadSpeed : 'N/A';
-    document.getElementById('displayVoltage').textContent = config ? config.vinMin + ' - ' + config.vinMax : 'N/A';
+    document.getElementById('displayTimers').textContent = config ? config.timerRunHold + ' Run Hold / ' + config.timerJam + ' Jam' : 'N/A';
+    document.getElementById('displayAccel').textContent = config ? config.accel + ' start / ' + config.decel + ' stop' : 'N/A';
 
     document.getElementById('results').style.display = 'block';
     document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
 });
 
 document.getElementById('photoUpload').addEventListener('change', function(event) {
-    const file = event.target.files;
+    const file = event.target.files[0];
     if (file) {
         const reader = new FileReader();
         reader.onload = function(e) {
@@ -338,10 +471,13 @@ document.getElementById('saveAssetBtn').addEventListener('click', function() {
         return;
     }
 
-    newAssets[assetNum] = speed;
-    alert('Asset ' + assetNum + ' added successfully with speed ' + speed + ' FPM!
+    if (![60, 90, 120, 150, 180].includes(speed)) {
+        alert('Invalid speed. Valid speeds are: 60, 90, 120, 150, 180 FPM');
+        return;
+    }
 
-Note: This asset is stored temporarily in your browser. Use "Download All Assets (JSON)" to save permanently.');
+    newAssets[assetNum] = speed;
+    alert('Asset ' + assetNum + ' added successfully with speed ' + speed + ' FPM!\n\nNote: This asset is stored temporarily in your browser. Use "Download All Assets (JSON)" to save permanently.');
 
     document.getElementById('newAssetNumber').value = '';
     document.getElementById('newAssetSpeed').value = '';
@@ -353,8 +489,9 @@ document.getElementById('downloadBtn').addEventListener('click', function() {
     const jsonData = {
         metadata: {
             title: "SHV1 Pioneer Pirate Asset Database",
+            card_type: "HON2018 (Black Card)",
             total_assets: Object.keys(allAssets).length,
-            generated_date: new Date().toISOString().split('T'),
+            generated_date: new Date().toISOString().split('T')[0],
             description: "Complete asset database including user-added assets"
         },
         assets: allAssets
@@ -365,7 +502,7 @@ document.getElementById('downloadBtn').addEventListener('click', function() {
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'shv1_pioneer_pirate_assets_' + new Date().toISOString().split('T') + '.json';
+    link.download = 'shv1_pioneer_pirate_assets_' + new Date().toISOString().split('T')[0] + '.json';
     link.click();
     URL.revokeObjectURL(url);
 });
@@ -380,10 +517,14 @@ window.onclick = function(event) {
         modal.style.display = 'none';
     }
 };
+
+// Allow Enter key to trigger lookup
+document.getElementById('assetNumber').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        document.getElementById('generateBtn').click();
+    }
+});
+
     </script>
-<script>
-const assetDatabase = {"12504":180,"12530":180,"12532":180,"12538":180,"12542":180,"12544":180,"12546":180,"12548":180,"12552":180,"12554":180,"12558":180,"12600":180,"12604":180,"12608":180,"12610":180,"12612":180,"12614":180,"12616":180,"12622":180,"12624":180,"12630":180,"12632":180,"12634":180,"12638":180,"12640":180,"12648":180,"12654":180,"12656":180,"12658":180,"12660":180,"12662":180,"12664":180,"12670":180,"12672":180,"12678":180,"12680":180,"12688":180,"12724":180,"12726":180,"12728":180,"12730":180,"12731":120,"12732":180,"12733":120,"12734":180,"12739":180,"12741":180,"12742":180,"12744":180,"12916":180,"12920":180,"12926":180,"12928":180,"12930":180,"12936":180,"12942":180,"12946":180,"12947":180,"12948":180,"13015":180,"13025":180,"13035":180,"13045":180,"13055":180,"13065":180,"13075":180,"13085":180,"13095":180,"13105":180,"13115":180,"13125":180,"13215":180,"13220":180,"13225":180,"13875":180,"13905":180,"13915":90,"13925":180,"13935":90,"13940":90,"13950":90,"13955":90,"14504":180,"14530":180,"14532":180,"14538":180,"14542":180,"14544":180,"14546":180,"14548":180,"14552":180,"14554":180,"14558":180,"14600":180,"14604":180,"14606":180,"14608":180,"14610":180,"14612":180,"14614":180,"14616":180,"14622":180,"14624":180,"14630":180,"14632":180,"14634":180,"14638":180,"14640":180,"14648":180,"14654":180,"14656":180,"14658":180,"14660":180,"14662":180,"14664":180,"14670":180,"14672":180,"14678":180,"14680":180,"14688":180,"14724":180,"14726":180,"14728":180,"14730":180,"14731":120,"14732":180,"14733":120,"14734":180,"14739":180,"14741":180,"14742":180,"14744":180,"14916":180,"14918":180,"14920":180,"14926":180,"14928":180,"14930":180,"14936":180,"14942":180,"14946":180,"14947":180,"14948":180,"15015":180,"15025":180,"15035":180,"15045":180,"15055":180,"15065":180,"15075":180,"15085":180,"15095":180,"15105":180,"15115":180,"15125":180,"15215":180,"15220":180,"15225":180,"15875":180,"15905":180,"15915":90,"15925":180,"15935":90,"15940":90,"15950":90,"15955":90,"16504":180,"16530":180,"16532":180,"16538":180,"16542":180,"16544":180,"16546":180,"16548":180,"16552":180,"16554":180,"16558":180,"16600":180,"16604":180,"16606":180,"16608":180,"16610":180,"16612":180,"16614":180,"16616":180,"16622":180,"16624":180,"16630":180,"16632":180,"16634":180,"16638":180,"16640":180,"16648":180,"16654":180,"16656":180,"16658":180,"16660":180,"16662":180,"16664":180,"16668":180,"16670":180,"16672":180,"16678":180,"16680":180,"16724":180,"16726":180,"16728":180,"16730":180,"16731":120,"16732":180,"16733":120,"16734":180,"16739":180,"16741":180,"16742":180,"16744":180,"16818":180,"16848":180,"16916":180,"16920":180,"16926":180,"16928":180,"16930":180,"16936":180,"16942":180,"16946":180,"16947":180,"17015":180,"17025":180,"17035":180,"17045":180,"17055":180,"17065":180,"17075":180,"17085":180,"17095":180,"17105":180,"17115":180,"17125":180,"17215":180,"17220":180,"17225":180,"17875":180,"17905":180,"17915":90,"17925":180,"17935":90,"17940":90,"17950":90,"17955":90,"18504":180,"18530":180,"18532":180,"18538":180,"18544":180,"18548":180,"18552":180,"18554":180,"18558":180,"18564":180,"18600":180,"18604":180,"18606":180,"18608":180,"18610":180,"18612":180,"18614":180,"18616":180,"18622":180,"18624":180,"18630":180,"18632":180,"18634":180,"18638":180,"18640":180,"18648":180,"18654":180,"18656":180,"18658":180,"18660":180,"18662":180,"18664":180,"18670":180,"18672":180,"18678":180,"18680":180,"18688":180,"18724":180,"18726":180,"18728":180,"18730":180,"18731":120,"18732":180,"18733":120,"18734":180,"18739":180,"18741":180,"18742":180,"18744":180,"18916":180,"18918":180,"18920":180,"18926":180,"18928":180,"18930":180,"18936":180,"18942":180,"18946":180,"18947":180,"18948":180,"21085":150,"21090":150,"21095":150,"22085":150,"22090":150,"22095":150,"23085":150,"23095":150,"23100":150,"24085":150,"24090":150,"24095":150,"24100":150,"24105":150,"25005":150,"25015":150,"25020":150,"25040":150,"25045":150,"25050":150,"25060":150,"25073":150,"25083":150,"25105":150,"25115":150,"25120":150,"25125":150,"25130":150,"25135":150,"25140":180,"25305":150,"25315":150,"25320":150,"25325":150,"25340":150,"25345":150,"25350":150,"25353":150,"25355":150,"25360":150,"25373":150,"25383":150,"25405":150,"25415":150,"25420":150,"25430":150,"25435":150,"25440":180,"60125":120,"61015":150,"61125":150,"61127":150,"61145":150,"61147":150,"61160":150,"61215":150,"61305":150,"61307":150,"61309":150,"61311":150,"61313":150,"61325":150,"61327":150,"61331":150,"61333":150,"61345":150,"61347":150,"61349":150,"61353":150,"61360":150,"61415":150,"61505":150,"61507":150,"61509":150,"61511":150,"61525":150,"61527":150,"61529":150,"61531":150,"61533":150,"61547":150,"61549":150,"61560":150,"91015":180,"91020":180,"91025":180,"91030":180,"91035":180,"91040":180,"91075":180,"91105":180,"91201":180,"91202":180,"91203":180,"91204":180,"91205":180,"91206":180,"91301":180,"91302":180,"91303":180,"91304":180,"91306":180,"91401":180,"91501":180,"91601":60,"88625":120,"88630":120,"88635":120,"88640":120,"88645":120,"88650":120,"88655":120,"88660":120,"88665":120,"88670":120,"88675":120,"88680":120,"88685":120,"88690":120,"88695":120,"99005":150,"99010":150,"99015":150,"99020":150,"99025":150,"99030":150,"99035":150,"99040":150,"99045":150,"99050":150,"99055":150,"99060":150,"99065":150,"99070":150,"99075":150,"99080":150,"99085":150,"99090":150,"99095":150,"99100":150,"99105":150,"99110":150,"99115":150,"99120":150,"99125":150,"99130":150,"99135":150,"99140":150,"99145":150,"99150":150,"99155":150,"99160":150,"99165":150,"99170":150,"99175":150,"99180":150,"99185":150,"99190":150,"99195":150,"99200":150,"99205":150,"99210":150,"99215":150,"99220":150,"99225":150,"99230":150,"99235":150,"99240":150,"99245":150,"99250":150,"99255":150,"99260":150,"99265":150,"99270":150,"99275":150,"99945":180};const configDatabase={120:{noLoadSpeed:"131.2 fpm",vinMin:"6.05 V",vinMax:"6.45 V",switches:{SW1:[{pos:1,state:"INT",label:"SPEED INT-EXT"},{pos:2,state:"OFF",label:"TIMER 1 OFF-ON"},{pos:3,state:"OFF",label:"TIMER 2 OFF-ON"},{pos:4,state:"00",label:"ZPA/IFLOW"},{pos:5,state:"MASTER",label:"MASTER/SLAVE"},{pos:6,state:"SING",label:"SING-SLUG"}],SW2:[{pos:1,state:"INT",label:"MODE INT-EOZ"},{pos:2,state:"PNP",label:"IN PNP"},{pos:3,state:"PNP",label:"EYE PNP"},{pos:4,state:"HEALTH",label:"EYE HEALTH-ALARM"},{pos:5,state:"LO",label:"EYE LO-DO"},{pos:6,state:"RUN",label:"IN STOP-RUN"}],SW3:[{pos:1,state:"PNP",label:"DIR PNP"},{pos:2,state:"CW",label:"ROTATION CW-CCW"},{pos:3,state:"PNP",label:"OUT ERR PNP"},{pos:4,state:"ON",label:"ACC DEC 1"},{pos:5,state:"OFF",label:"ACC DEC 2"},{pos:6,state:"OFF",label:"HALF SPEED"}],SW4:[{pos:1,state:"OFF",label:"SPEED 1"},{pos:2,state:"ON",label:"SPEED 2"},{pos:3,state:"ON",label:"SPEED 3"},{pos:4,state:"OFF",label:"SPEED 4"},{pos:5,state:"2ZONE",label:"LOOK AHEAD"},{pos:6,state:"PNP",label:"SYNC PNP"}]}},180:{noLoadSpeed:"199.8 fpm",vinMin:"9.55 V",vinMax:"9.95 V",switches:{SW1:[{pos:1,state:"INT",label:"SPEED INT-EXT"},{pos:2,state:"OFF",label:"TIMER 1 OFF-ON"},{pos:3,state:"OFF",label:"TIMER 2 OFF-ON"},{pos:4,state:"00",label:"ZPA/IFLOW"},{pos:5,state:"MASTER",label:"MASTER/SLAVE"},{pos:6,state:"SING",label:"SING-SLUG"}],SW2:[{pos:1,state:"INT",label:"MODE INT-EOZ"},{pos:2,state:"PNP",label:"IN PNP"},{pos:3,state:"PNP",label:"EYE PNP"},{pos:4,state:"HEALTH",label:"EYE HEALTH-ALARM"},{pos:5,state:"LO",label:"EYE LO-DO"},{pos:6,state:"RUN",label:"IN STOP-RUN"}],SW3:[{pos:1,state:"PNP",label:"DIR PNP"},{pos:2,state:"CW",label:"ROTATION CW-CCW"},{pos:3,state:"PNP",label:"OUT ERR PNP"},{pos:4,state:"ON",label:"ACC DEC 1"},{pos:5,state:"ON",label:"ACC DEC 2"},{pos:6,state:"OFF",label:"HALF SPEED"}],SW4:[{pos:1,state:"ON",label:"SPEED 1"},{pos:2,state:"OFF",label:"SPEED 2"},{pos:3,state:"ON",label:"SPEED 3"},{pos:4,state:"ON",label:"SPEED 4"},{pos:5,state:"2ZONE",label:"LOOK AHEAD"},{pos:6,state:"PNP",label:"SYNC PNP"}]}}};let newAssets={};function getControlPoint(a){const p=a.substring(0,2);const m={'12':'CP12','13':'CP13','14':'CP14','15':'CP15','16':'CP16','17':'CP17','18':'CP18','21':'CP21','22':'CP22','23':'CP23','24':'CP24','25':'CP25','60':'CP60','61':'CP61','88':'CP99','91':'CP91','99':'CP99'};return m[p]||'Unknown';}document.getElementById('generateBtn').addEventListener('click',function(){const a=document.getElementById('assetNumber').value.trim();if(!a){alert('Please enter an asset number');return;}const s=assetDatabase[a]||newAssets[a];if(!s){alert('Asset number not found in database.');return;}const c=configDatabase[s];const ab=document.getElementById('alertBox');if(!c){ab.innerHTML='<div class="alert alert-error"><strong>⚠️ Configuration Not Available</strong><br>DIP switch configuration for '+s+' FPM is not yet available. Currently supported speeds: 120 FPM and 180 FPM.</div>';document.getElementById('dipSwitchCard').style.display='none';}else{ab.innerHTML='<div class="alert alert-success"><strong>✓ Configuration Generated Successfully</strong><br>Review the DIP switch settings below.</div>';document.getElementById('dipSwitchCard').style.display='block';const dc=document.getElementById('dipSwitchConfig');dc.innerHTML='';Object.keys(c.switches).forEach(sb=>{const bd=document.createElement('div');bd.className='switch-bank';bd.innerHTML='<h4>'+sb+'</h4>';c.switches[sb].forEach(sw=>{const io=sw.state!=='OFF'&&sw.state!=='00';const rd=document.createElement('div');rd.className='switch-row';rd.innerHTML='<span class="switch-position">'+sw.pos+'. '+sw.label+'</span><span class="switch-state '+(io?'switch-on':'switch-off')+'">'+sw.state+'</span>';bd.appendChild(rd);});dc.appendChild(bd);});}document.getElementById('displayAsset').textContent=a;document.getElementById('displayCP').textContent=getControlPoint(a);document.getElementById('displaySpeed').textContent=s+' FPM';document.getElementById('displayNoLoad').textContent=c?c.noLoadSpeed:'N/A';document.getElementById('displayVoltage').textContent=c?c.vinMin+' - '+c.vinMax:'N/A';document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth'});});document.getElementById('photoUpload').addEventListener('change',function(e){const f=e.target.files;if(f){const r=new FileReader();r.onload=function(ev){const p=document.getElementById('photoPreview');p.src=ev.target.result;p.style.display='block';};r.readAsDataURL(f);}});document.getElementById('addAssetBtn').addEventListener('click',function(){document.getElementById('addAssetModal').style.display='block';});document.getElementById('closeModal').addEventListener('click',function(){document.getElementById('addAssetModal').style.display='none';});document.getElementById('saveAssetBtn').addEventListener('click',function(){const an=document.getElementById('newAssetNumber').value.trim();const sp=parseInt(document.getElementById('newAssetSpeed').value.trim());const cp=document.getElementById('newAssetCP').value.trim();if(!an||!sp||!cp){alert('Please fill in all fields');return;}newAssets[an]=sp;alert('Asset '+an+' added successfully with speed '+sp+' FPM!');document.getElementById('newAssetNumber').value='';document.getElementById('newAssetSpeed').value='';document.getElementById('newAssetCP').value='';});document.getElementById('downloadBtn').addEventListener('click',function(){const allAssets=Object.assign({},assetDatabase,newAssets);const jsonData={metadata:{title:"SHV1 Pioneer Pirate Asset Database",total_assets:Object.keys(allAssets).length,generated_date:new Date().toISOString(),description:"Complete asset database"},assets:allAssets};const dataStr=JSON.stringify(jsonData,null,2);const dataBlob=new Blob([dataStr],{type:'application/json'});const url=URL.createObjectURL(dataBlob);const link=document.createElement('a');link.href=url;link.download='shv1_assets.json';link.click();URL.revokeObjectURL(url);});document.getElementById('printBtn').addEventListener('click',function(){window.print();});window.onclick=function(event){const modal=document.getElementById('addAssetModal');if(event.target==modal){modal.style.display='none';}};
-</script>
 </body>
 </html>
-
